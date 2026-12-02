@@ -65,8 +65,9 @@ Các route dưới đây có trong controller nhưng chưa có trong `appsetting
 - `/api/v1/sub-orders/**` (Commerce)
 - `POST /api/v1/sub-orders/{subOrderId}/cancel`: hủy trước khi seller xác nhận. Đơn trả trước được hoàn toàn bộ số đã trả vào Ví Nexus, gồm phí ship. Xem `refundStatus` và `refundTransactionId` để phân biệt đang xử lý và đã hoàn.
 - `GET /api/v1/admin/sub-orders/revenue-summary` (Commerce): tiền đã quyết toán vào ví seller theo bộ lọc đơn, cùng tổng số người dùng, lượt dùng và tiền giảm từ voucher sàn trên toàn hệ thống.
-- `GET /api/v1/admin/wallets/ledger/cash-flow` (Wallet): dòng tiền theo kỳ, số dư giữ hộ, phí đã ghi có, số dư ròng sàn (`platformNetRevenueBalance`, có thể âm), bút toán và phân bổ GHN giả lập.
+- `GET /api/v1/admin/wallets/ledger/cash-flow` (Wallet): dòng tiền theo kỳ, số dư giữ hộ, phí đã ghi có, số dư ròng sàn (`platformNetRevenueBalance`, có thể âm), tiền hệ thống đang giữ (`custodyBalance`), lệnh seller đã rút, phần cọc và tiền trả thêm, cùng phân bổ GHN giả lập.
 - `GET /api/v1/admin/sub-orders/shipping-expenses` (Commerce): chi GHN giả lập cho COD và đơn quyết toán cũ, cùng phân bổ hiện tại cho seller, sàn, GHN và voucher trên đơn trả trước đang chờ quyết toán.
+- `GET /api/v1/admin/sub-orders/auction-orders` liệt kê đơn đấu giá cho Admin, lọc theo mã đơn hoặc tên sản phẩm và phân trang tại Commerce. Chi tiết dùng `GET /api/v1/auction-orders/{auctionOrderId}`.
 - `/api/v1/admin/auctions/**` (Auction)
 - `/api/v1/bids/**` (Auction)
 - `/api/v1/reviews/**` (User)
@@ -74,7 +75,13 @@ Các route dưới đây có trong controller nhưng chưa có trong `appsetting
 
 Frontend cần các route này thì phải bổ sung route YARP trước.
 
-### 3.2. Tra cứu Swagger UI tập trung trên Gateway
+### 3.2. Thông báo kết quả đấu giá
+
+FE kết nối `/hubs/notifications` bằng JWT của người dùng. Sự kiện SignalR `NotificationCreated` yêu cầu FE tải lại hộp thư ở `GET /api/v1/notifications/me`. Khi mất kết nối, FE tiếp tục đối soát hộp thư.
+
+`GET /api/v1/auctions/{id}/result` trả thông tin hạng nhì cho người nhận lời mời và seller. Người về nhì chỉ dùng `POST /api/v1/auctions/{id}/second-chance/decline` sau khi nhận lời mời đang mở. Seller có thể dùng route này để tắt chuyển lượt khi đang chờ người thắng.
+
+### 3.3. Tra cứu Swagger UI tập trung trên Gateway
 
 - Gateway cung cấp giao diện Swagger UI tại **`http://localhost:8080/swagger`**.
 - Mặc định mở tài liệu `Gateway (Edge)` (`/swagger/v1/swagger.json`).
@@ -98,6 +105,13 @@ Trong giai đoạn Internal API tạm khóa, một số lời gọi service-to-s
 Đây là các route nội bộ. Frontend không nên gọi. Chi tiết xem [SERVICE_CONNECTIVITY_GUIDE.md](SERVICE_CONNECTIVITY_GUIDE.md).
 
 ---
+
+### Lọc nhiều danh mục
+
+- `GET /api/v1/products`, `GET /api/v1/products/search` và `GET /api/v1/auctions` nhận tham số `categoryIds` lặp lại và lọc theo bất kỳ ID nào đã chọn. Hai route sản phẩm vẫn nhận `categoryId` như trước.
+- Danh sách đấu giá dùng `keyword` cho tên sản phẩm cùng các bộ lọc trạng thái và sắp xếp. Frontend gửi ID của các mục được tick trong cây danh mục.
+
+- `GET /api/v1/sellers/{sellerId}/auction-statistics` trả thêm `totalAuctions` và `runningAuctions`. Các thẻ thống kê mở danh sách `GET /api/v1/auctions?sellerId=…` với trạng thái tương ứng.
 
 ## 4. MÃ LỖI FRONTEND CẦN XỬ LÝ
 

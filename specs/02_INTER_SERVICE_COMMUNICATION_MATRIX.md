@@ -32,6 +32,7 @@ Tài liệu này xác định ma trận giao tiếp **100% RESTful HTTP/JSON** g
 | **Gateway (YARP)** | `CatalogService` | REST | `/api/v1/products/*`, `/api/v1/categories/*` | Public | Truy vấn và tạo sản phẩm, danh mục | ✅ Forward qua YARP stream |
 | **Gateway (YARP)** | `CommerceService` | REST | `/api/v1/carts/*`, `/api/v1/orders/*` | Public | Thao tác giỏ hàng và tra cứu đơn hàng | ✅ Forward qua YARP stream |
 | **Gateway (YARP)** | `AuctionService` | REST | `/api/v1/auctions/*`, `/api/v1/auctions/{id}/bids` | Public | Tham gia và tra cứu phòng đấu giá, đặt giá | ✅ Forward qua YARP stream |
+| **AuctionService** | `CatalogService` | REST | `POST /api/v1/products/auction-category-matches` | Public REST | Đối chiếu danh mục cho tối đa 100 sản phẩm mỗi lô trước khi phân trang phiên | Typed Catalog client |
 | **Gateway (YARP)** | `FulfillmentService`| REST | `/api/v1/shipments/*`, `/api/v1/warehouses/*` | Public | Tra cước, thông tin kho và vận đơn | ✅ Forward qua YARP stream |
 | **Gateway (YARP)** | `NotificationService`| REST | `/api/v1/notifications/*` | Public | Quản lý thông báo người dùng, preferences, devices | ✅ Forward qua YARP stream |
 | **Gateway (YARP)** | `LogService` | REST | `/api/v1/logs/*`, `/api/v1/logs/event-types/*` | Public | Truy vấn nhật ký hệ thống | ✅ Forward qua YARP stream |
