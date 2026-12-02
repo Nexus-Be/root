@@ -37,7 +37,8 @@
 |:---|:---|:---:|:---|
 | `page` | `integer` | `1` | Số nguyên dương $\ge 1$ |
 | `pageSize` | `integer` | `20` | Số nguyên dương trong khoảng $1 \le pageSize \le 100$ |
-| `keyword` | `string?` | null | Tìm kiếm theo email, họ tên, hoặc username |
+| `keyword` | `string?` | null | Tìm kiếm theo email, họ tên, username, số điện thoại hoặc UUID tài khoản |
+| `userId` | `Guid?` | null | Lọc chính xác theo mã định danh người dùng (UUID) |
 | `role` | `string?` | null | Lọc theo mã vai trò (`Buyer`, `Seller`, `Admin`) |
 | `status` | `string?` | null | Lọc theo trạng thái (`Active`, `PendingVerification`, `Banned`) |
 

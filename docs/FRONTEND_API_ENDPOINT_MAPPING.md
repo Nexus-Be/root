@@ -63,6 +63,10 @@ Các route dưới đây có trong controller nhưng chưa có trong `appsetting
 
 - `/api/v1/checkouts/**` (Commerce)
 - `/api/v1/sub-orders/**` (Commerce)
+- `POST /api/v1/sub-orders/{subOrderId}/cancel`: hủy trước khi seller xác nhận. Đơn trả trước được hoàn toàn bộ số đã trả vào Ví Nexus, gồm phí ship. Xem `refundStatus` và `refundTransactionId` để phân biệt đang xử lý và đã hoàn.
+- `GET /api/v1/admin/sub-orders/revenue-summary` (Commerce): tiền đã quyết toán vào ví seller theo bộ lọc đơn, cùng tổng số người dùng, lượt dùng và tiền giảm từ voucher sàn trên toàn hệ thống.
+- `GET /api/v1/admin/wallets/ledger/cash-flow` (Wallet): dòng tiền theo kỳ, số dư giữ hộ, phí đã ghi có, số dư ròng sàn (`platformNetRevenueBalance`, có thể âm), bút toán và phân bổ GHN giả lập.
+- `GET /api/v1/admin/sub-orders/shipping-expenses` (Commerce): chi GHN giả lập cho COD và đơn quyết toán cũ, cùng phân bổ hiện tại cho seller, sàn, GHN và voucher trên đơn trả trước đang chờ quyết toán.
 - `/api/v1/admin/auctions/**` (Auction)
 - `/api/v1/bids/**` (Auction)
 - `/api/v1/reviews/**` (User)
@@ -119,3 +123,5 @@ Trong giai đoạn Internal API tạm khóa, một số lời gọi service-to-s
 3. Viết hoặc cập nhật file trong `docs/api/B_none/{Service}/`.
 4. Cập nhật bảng module trong tài liệu này nếu có tiền tố mới.
 5. Cập nhật `docs/SERVICE_CONNECTIVITY_GUIDE.md` nếu có lời gọi liên service mới.
+
+- `POST /api/v1/auction-orders/{auctionOrderId}/pay?paymentMethod=Stripe` (Commerce) mở Stripe Checkout cho đơn đấu giá. Dùng `paymentUrl` khi phản hồi còn ở `PendingPayment`. Bỏ query để dùng Ví Nexus.
